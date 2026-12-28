@@ -1,0 +1,30 @@
+# --- Дані застосунків ніколи не потрапляють сюди ---
+*.db
+*.accdb
+*.mdb
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Node / інтерфейс ---
+node_modules/
+.vite/
+*.tsbuildinfo
+
+# --- Середовище і IDE ---
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
