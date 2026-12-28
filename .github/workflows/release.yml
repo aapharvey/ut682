@@ -1,22 +1,26 @@
 # Випуск версії модуля: кнопкою в Actions, лише з main. Версія — з backend/pyproject.toml.
-# Пакети випущеної версії не змінюються: Pixel і Paper звіряють їхні хеші.
+# Пакети публікуються в Releases, PyPI та npm; у всіх трьох — ті самі файли.
+# Випущена версія не змінюється. PyPI та npm довіряють саме цьому файлу workflow
+# (trusted publishing), тож секретних ключів у репозиторії немає; не перейменовувати його.
 name: Випуск версії
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release
 
 jobs:
   release:
-    name: Пакети pip і npm
+    name: Збирання і GitHub Releases
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -47,3 +51,49 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --title "ut682 $VERSION" --generate-notes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: out/
+          retention-days: 7
+
+  pypi:
+    name: PyPI
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: packages
+          path: out
+      - run: mkdir dist && cp out/*.whl dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  npm:
+    name: npm
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: packages
+          path: out
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Публікація
+        run: |
+          status="$(curl -s -o /dev/null -w '%{http_code}' https://registry.npmjs.org/ut682)"
+          if [[ "$status" == 404 ]]; then
+            echo "::warning::Пакета ut682 ще немає в npm: першу версію власник публікує вручну (README, «Випуск версії»)"
+            exit 0
+          fi
+          npm install -g npm@11
+          npm publish ./out/*.tgz
