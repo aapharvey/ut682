@@ -4,7 +4,7 @@
 [Paper](https://github.com/aapharvey/dm-682): функції та елементи інтерфейсу, однакові в обох
 застосунках. Сам по собі не запускається.
 
-Зараз тут лише основа: порожні заготовки й перевірки. Код із Pixel і Paper ще не перенесено.
+Зараз тут є лоадер «бусик»; решту спільного коду буде перенесено поступово.
 
 ## Структура
 
@@ -32,11 +32,11 @@ npm test
 `@aapharvey/ut682` в npm (інтерфейс; назву `ut682` npm відхиляє як схожу на `utf8`).
 
 ```toml
-"ut682==0.1.3",        # backend/pyproject.toml
+"ut682==0.2.0",        # backend/pyproject.toml
 ```
 
 ```json
-"@aapharvey/ut682": "0.1.3"
+"@aapharvey/ut682": "0.2.0"
 ```
 
 У коді застосунку:
@@ -48,6 +48,18 @@ import ut682
 ```ts
 import { VERSION } from "@aapharvey/ut682";
 ```
+
+### Лоадер «бусик»
+
+| Що | Як |
+|---|---|
+| Стилі (змінні `--workspace`, `--ink`, `--muted` — застосунку) | `import "@aapharvey/ut682/loader.css"` |
+| Лоадер вкладки: від 500 мс, щонайменше 600 мс | `<TabBusyProvider active={…}>` навколо вмісту вкладки (батьківський елемент — `position: relative`) і `useTabBusy(busy)` у ньому |
+| На весь екран | `<VanLoader fullscreen />` |
+| Заставка запуску | `splashPlugin()` з `@aapharvey/ut682/vite` у `vite.config.ts`; `startSplash()` з `@aapharvey/ut682/splash` у вхідному модулі до `import()` застосунку; `finishSplash()` після першого рендеру |
+
+Темна тема — за атрибутом `data-mantine-color-scheme` на `<html>`; якщо в системі ввімкнено «зменшити рух»,
+бусик стоїть.
 
 Застосунок закріплює точну версію. Нова версія потрапляє в нього окремим pull request.
 
