@@ -24,14 +24,14 @@ const module = require(process.argv[1]);
 const dev = module.devDependencies;
 require("fs").writeFileSync("package.json", JSON.stringify({
   name: "smoke", private: true, type: "module",
-  dependencies: { react: dev.react, "react-dom": dev["react-dom"], ut682: "file:" + process.argv[2] },
+  dependencies: { react: dev.react, "react-dom": dev["react-dom"], "@aapharvey/ut682": "file:" + process.argv[2] },
   devDependencies: { typescript: dev.typescript, vite: dev.vite },
   overrides: module.overrides,
-}));' "$ROOT/frontend/package.json" "$PACKAGES/ut682-$VERSION.tgz"
+}));' "$ROOT/frontend/package.json" "$PACKAGES/aapharvey-ut682-$VERSION.tgz"
 npm install --silent --no-audit --no-fund
 echo '<script type="module" src="./main.ts"></script>' > index.html
 cat > main.ts <<'TS'
-import { VERSION } from "ut682";
+import { VERSION } from "@aapharvey/ut682";
 const version: string = VERSION;
 document.title = `ut682 ${version}`;
 TS

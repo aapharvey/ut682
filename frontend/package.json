@@ -1,12 +1,15 @@
 {
-  "name": "ut682",
-  "version": "0.1.1",
+  "name": "@aapharvey/ut682",
+  "version": "0.1.2",
   "description": "Спільний модуль Pixel і Paper: інтерфейс",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aapharvey/ut682.git",
     "directory": "frontend"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "exports": {

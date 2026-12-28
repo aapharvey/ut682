@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Збирає пакети модуля: ut682-<версія>-py3-none-any.whl (pip) і ut682-<версія>.tgz (npm).
+# Збирає пакети модуля: ut682-<версія>-py3-none-any.whl (pip) і aapharvey-ut682-<версія>.tgz (npm).
 #
 #   scripts/build_packages.sh <папка-результату>
 #
@@ -14,4 +14,4 @@ OUT="$(cd "$OUT" && pwd)"
 "${PYTHON:-python3}" -m pip wheel --quiet --no-deps -w "$OUT" "$ROOT/backend"
 rm -rf "$ROOT/frontend/dist"
 (cd "$ROOT/frontend" && npm pack --silent --pack-destination "$OUT")
-(cd "$OUT" && sha256sum ut682-* > SHA256SUMS && cat SHA256SUMS)
+(cd "$OUT" && sha256sum -- *.whl *.tgz > SHA256SUMS && cat SHA256SUMS)
