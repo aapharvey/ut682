@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ut682"
-version = "0.1.3"
+version = "0.2.0"
 description = "Спільний модуль Pixel і Paper: серверна частина"
 readme = "README.md"
 requires-python = ">=3.12"
