@@ -28,14 +28,15 @@ npm test
 
 ## Як застосунки імпортують модуль
 
-Модуль — звичайна бібліотека: пакет `ut682` у PyPI (Python) і в npm (інтерфейс).
+Модуль — звичайна бібліотека: пакет `ut682` у PyPI (Python) і
+`@aapharvey/ut682` в npm (інтерфейс; назву `ut682` npm відхиляє як схожу на `utf8`).
 
 ```toml
-"ut682==0.1.1",        # backend/pyproject.toml
+"ut682==0.1.2",        # backend/pyproject.toml
 ```
 
 ```json
-"ut682": "0.1.1"
+"@aapharvey/ut682": "0.1.2"
 ```
 
 У коді застосунку:
@@ -45,7 +46,7 @@ import ut682
 ```
 
 ```ts
-import { VERSION } from "ut682";
+import { VERSION } from "@aapharvey/ut682";
 ```
 
 Застосунок закріплює точну версію. Нова версія потрапляє в нього окремим pull request.
