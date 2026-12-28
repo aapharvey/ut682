@@ -1,12 +1,17 @@
 {
-  "name": "ut682-frontend",
+  "name": "ut682",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -33,5 +38,8 @@
   "overrides": {
     "rollup": "npm:@rollup/wasm-node@4.64.7",
     "esbuild": "npm:esbuild-wasm@0.28.2"
-  }
+  },
+  "files": [
+    "dist"
+  ]
 }
