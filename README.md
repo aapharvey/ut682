@@ -32,11 +32,11 @@ npm test
 `@aapharvey/ut682` в npm (інтерфейс; назву `ut682` npm відхиляє як схожу на `utf8`).
 
 ```toml
-"ut682==0.1.2",        # backend/pyproject.toml
+"ut682==0.1.3",        # backend/pyproject.toml
 ```
 
 ```json
-"@aapharvey/ut682": "0.1.2"
+"@aapharvey/ut682": "0.1.3"
 ```
 
 У коді застосунку:
@@ -57,8 +57,7 @@ import { VERSION } from "@aapharvey/ut682";
 2. Після злиття: Actions → «Випуск версії» → Run workflow на `main`. Пакети з'являться в Releases, PyPI та npm.
 
 Публікація йде без секретних ключів: PyPI та npm довіряють workflow `release.yml` цього репозиторію
-(trusted publishing). npm дозволяє це налаштувати лише для наявного пакета, тому найпершу версію
-власник публікує сам: `npm login`, потім `npm publish <посилання на .tgz з Releases>`.
+(trusted publishing). У налаштуваннях пакета в npm має бути дозволено `npm publish`.
 
 Випущена версія не перезаписується. Зібрати й перевірити пакети локально:
 `scripts/build_packages.sh out && scripts/package_smoke.sh out` (Linux).
