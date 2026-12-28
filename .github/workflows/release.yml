@@ -90,10 +90,5 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Публікація
         run: |
-          status="$(curl -s -o /dev/null -w '%{http_code}' https://registry.npmjs.org/@aapharvey%2Fut682)"
-          if [[ "$status" == 404 ]]; then
-            echo "::warning::Пакета @aapharvey/ut682 ще немає в npm: першу версію власник публікує вручну (README, «Випуск версії»)"
-            exit 0
-          fi
           npm install -g npm@11
           npm publish ./out/*.tgz
