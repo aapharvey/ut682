@@ -4,10 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ut682"
-version = "0.1.0"
+version = "0.1.1"
 description = "Спільний модуль Pixel і Paper: серверна частина"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/aapharvey/ut682"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
