@@ -30,7 +30,11 @@ require("fs").writeFileSync("package.json", JSON.stringify({
 }));' "$ROOT/frontend/package.json" "$PACKAGES/ut682-$VERSION.tgz"
 npm install --silent --no-audit --no-fund
 echo '<script type="module" src="./main.ts"></script>' > index.html
-printf 'import { VERSION } from "ut682";\nconst version: string = VERSION;\ndocument.title = `ut682 ${version}`;\n' > main.ts
+cat > main.ts <<'TS'
+import { VERSION } from "ut682";
+const version: string = VERSION;
+document.title = `ut682 ${version}`;
+TS
 npx tsc --noEmit --strict --module esnext --moduleResolution bundler --target es2022 --lib es2022,dom main.ts
 npx vite build --logLevel warn
 grep -rq "$VERSION" dist/assets
