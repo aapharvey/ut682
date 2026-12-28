@@ -1,0 +1,49 @@
+# Випуск версії модуля: кнопкою в Actions, лише з main. Версія — з backend/pyproject.toml.
+# Пакети випущеної версії не змінюються: Pixel і Paper звіряють їхні хеші.
+name: Випуск версії
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    name: Пакети pip і npm
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Версія ще не випущена
+        id: version
+        run: |
+          version="$(python -c 'import tomllib; print(tomllib.load(open("backend/pyproject.toml", "rb"))["project"]["version"])')"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "::error::Версію $version уже випущено. Збільште її окремим pull request."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Пакети
+        run: |
+          (cd frontend && npm ci --no-audit --no-fund)
+          scripts/build_packages.sh out
+          scripts/package_smoke.sh out
+      - name: Реліз
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --title "ut682 $VERSION" --generate-notes
